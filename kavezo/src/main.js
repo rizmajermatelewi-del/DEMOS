@@ -121,3 +121,7 @@ $('hours-table').insertAdjacentHTML('beforeend', `<tbody>${order.map((d) => {
   const [o, c] = HOURS[d]
   return `<tr${d === now.getDay() ? ' class="today" aria-current="date"' : ''}><th scope="row">${DAYS[d]}</th><td>${clock(o)} – ${c >= 24 * 60 ? '24:00' : clock(c)}</td></tr>`
 }).join('')}</tbody>`)
+
+import { initI18n } from './i18n.js'
+import en from './en.js'
+initI18n(en)

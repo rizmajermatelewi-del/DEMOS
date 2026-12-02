@@ -14,3 +14,7 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+import { initI18n } from './i18n.js'
+import en from './en.js'
+initI18n(en)

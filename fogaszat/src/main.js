@@ -116,3 +116,7 @@ form.addEventListener('submit', (ev) => {
   form.elements.name.value = ''
   form.elements.phone.value = ''
 })
+
+import { initI18n } from './i18n.js'
+import en from './en.js'
+initI18n(en)
