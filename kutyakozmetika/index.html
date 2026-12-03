@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1eefc" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%2710%27 fill=%27%232a1d3b%27/><circle cx=%2712%27 cy=%2714%27 r=%276%27 fill=%27%23f1eefc%27/><circle cx=%2721%27 cy=%2719%27 r=%274%27 fill=%27%23ff6a2b%27/></svg>" />
+    <title>Habfürdő Kutyakozmetika: bemutató</title>
+    <meta
+      name="description"
+      content="Bemutató oldal egy dunavarsányi kutyakozmetikának: asszisztens, ami árakról és szabad időpontokról válaszol, SMS a nem fogadott hívásokra, emlékeztető és értékelés-kérés. Mintaadatokkal, nem küld üzenetet."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "PetGrooming",
+        "name": "Habfürdő Kutyakozmetika",
+        "description": "Bemutató oldal, saját portfólió-projekt, nem élő vállalkozás.",
+        "url": "https://demo-kutyakozmetika.vercel.app",
+        "telephone": "+36 24 555 0718",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kossuth Lajos utca 41.",
+          "addressLocality": "Dunavarsány",
+          "postalCode": "2336",
+          "addressCountry": "HU"
+        }
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:url" content="https://demo-kutyakozmetika.vercel.app/" />
+    <meta property="og:title" content="Habfürdő Kutyakozmetika: bemutató" />
+    <meta property="og:description" content="Asszisztens, ami árakról és szabad időpontokról válaszol, SMS a nem fogadott hívásokra, emlékeztető és értékelés-kérés. Bemutató oldal." />
+    <meta property="og:image" content="https://demo-kutyakozmetika.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#tartalom">Ugrás a tartalomhoz</a>
+    <p class="banner" role="status">
+      <strong>Bemutató projekt</strong>, saját kezdeményezés, mintaadatokkal. Nem élő vállalkozás. Készítette:
+      <a href="https://rizmajerdev.com/">Rizmajer Máté</a>
+      <a class="banner-cta" href="https://rizmajerdev.com/?demo=kutyakozmetika#kapcsolat">Ilyet kérek a vállalkozásomnak →</a>
+    </p>
+
+    <header class="top">
+      <a class="mark" href="#tartalom"><span class="mark-bubbles" aria-hidden="true"><i></i><i></i></span>Habfürdő <b>Kutyakozmetika</b></a>
+      <nav aria-label="Fő menü">
+        <a href="#kerdezzen">Kérdezzen</a>
+        <a href="#hivas">Hívás</a>
+        <a href="#utana">Utána</a>
+        <a href="#arak">Árak</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+      <p class="status" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>…</span></p>
+    </header>
+
+    <main id="tartalom">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Kutyakozmetika · Dunavarsány</p>
+          <h1 id="hero-title">Amíg habos a kezünk, <em>a foglalás magától megy.</em></h1>
+          <p class="lede">
+            Fürdetés, nyírás, karomvágás. Ha épp nem tudjuk felvenni a telefont, a hívó azonnal SMS-t kap egy foglalási linkkel,
+            az asszisztens pedig éjjel is megmondja az árat és a szabad időpontokat.
+          </p>
+          <div class="actions">
+            <a class="btn btn-main foam" href="#kerdezzen" data-ask="Mikor van szabad időpont?">Időpontot foglalok</a>
+            <a class="btn btn-ghost foam" href="#hivas">Mi történik, ha nem vesszük fel?</a>
+          </div>
+        </div>
+
+        <div class="scene" role="img" aria-label="Szemléltetés: egy nem fogadott hívásra automatikus SMS megy, a hívó foglal, a látogatás után értékelés-kérés érkezik.">
+          <p class="scene-tag">Szemléltető jelenet</p>
+          <div class="card c-call"><span class="ico ico-call" aria-hidden="true"></span><div><b>Nem fogadott hívás</b><small>10:42 · +36 30 *** **18</small></div></div>
+          <div class="card c-sms"><span class="ico ico-sms" aria-hidden="true"></span><div><b>SMS elküldve, 4 mp múlva</b><small>„Épp fürdetünk… foglaljon itt: habfurdo.hu/foglalas”</small></div></div>
+          <div class="card c-book"><span class="ico ico-cal" aria-hidden="true"></span><div><b>Új foglalás</b><small>Szerda 9:30 · Bodri, közepes · 8 900 Ft</small></div></div>
+          <div class="card c-star"><span class="ico ico-star" aria-hidden="true"></span><div><b>Értékelés-kérés kiment</b><small>Csütörtök 10:00, a látogatás után</small></div></div>
+          <span class="stamp" aria-hidden="true">Magától</span>
+          <svg class="flow" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path d="M20 10 C 34 90, 6 150, 20 200 S 34 330, 20 390" /></svg>
+          <span class="runner" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section id="kerdezzen" class="band ask" aria-labelledby="ask-title">
+        <div class="band-head">
+          <p class="eyebrow">1 · Kérdezzen bátran</p>
+          <h2 id="ask-title">Az asszisztens csak azt mondja, amit biztosan tud.</h2>
+          <p>Árat, szabad időpontot, nyitvatartást, címet. Amire nincs biztos válasza, azt továbbítja a kozmetikusnak, nem talál ki semmit.</p>
+          <ul class="try" aria-label="Próbálja ki ezekkel">
+            <li><button class="chip" type="button" data-ask="Mennyibe kerül egy 15 kilós kutya?">„Mennyibe kerül egy 15 kilós kutya?”</button></li>
+            <li><button class="chip" type="button" data-ask="Szombaton van még hely?">„Szombaton van még hely?”</button></li>
+            <li><button class="chip" type="button" data-ask="Kell oltási könyv?">„Kell oltási könyv?”</button></li>
+          </ul>
+        </div>
+
+        <div class="chat" aria-label="Asszisztens">
+          <div class="chat-top"><span class="avatar" aria-hidden="true"><i></i><i></i></span><div><b>Habfürdő asszisztens</b><small>Mintaadatokkal válaszol</small></div></div>
+          <ol class="log" data-log aria-live="polite"></ol>
+          <div class="chips" data-chips></div>
+          <form class="say" data-say autocomplete="off">
+            <label class="sr" for="q">Kérdés</label>
+            <input id="q" name="q" type="text" maxlength="200" placeholder="Írja be a kérdését…" required />
+            <button class="btn btn-main foam" type="submit">Küldés</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="hivas" class="band call" aria-labelledby="call-title">
+        <div class="band-head">
+          <p class="eyebrow">2 · Nem vesszük fel? Akkor is válaszolunk.</p>
+          <h2 id="call-title">Hívjon fel minket, épp fürdetünk.</h2>
+          <p>Próbálja ki: a hívás nem megy ki sehova, csak megmutatja, mi történik egy nem fogadott hívás után. Zárás után más SMS-t kap.</p>
+          <button class="btn btn-main foam" type="button" data-call>Hívás indítása</button>
+        </div>
+        <div class="phones">
+          <figure class="phone salon" data-salon>
+            <figcaption>A kozmetikus telefonja</figcaption>
+            <div class="screen">
+              <p class="ringing">Bejövő hívás…</p>
+              <p class="busy"><span class="suds" aria-hidden="true"><i></i><i></i><i></i></span>Fürdetés folyamatban</p>
+              <p class="missed">Nem fogadott hívás</p>
+            </div>
+          </figure>
+          <figure class="phone you" data-you>
+            <figcaption>Az Ön telefonja</figcaption>
+            <div class="screen">
+              <p class="idle" data-idle>Nyomja meg a „Hívás indítása” gombot.</p>
+              <div class="sms" data-sms hidden>
+                <small>Habfürdő · most</small>
+                <p data-sms-text></p>
+                <a class="btn btn-main foam" href="#kerdezzen" data-ask="Mikor van szabad időpont?">Foglalás</a>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="utana" class="band after" aria-labelledby="after-title">
+        <div class="band-head">
+          <p class="eyebrow">3 · A foglalás után</p>
+          <h2 id="after-title">Senki nem felejt el jönni, és senki nem marad ki.</h2>
+          <p>Ezek az üzenetek maguktól mennek ki. Az értékelést mindenkitől ugyanúgy kérjük, nem csak az elégedettektől.</p>
+        </div>
+        <ol class="steps">
+          <li class="step"><span class="when">Foglaláskor</span><b>Visszaigazolás</b><p>„Bodri időpontja: szerda 9:30. Címünk: Kossuth Lajos utca 41.”</p></li>
+          <li class="step"><span class="when">Előző nap 17:00</span><b>Emlékeztető SMS</b><p>„Holnap 9:30-kor várjuk Bodrit. Ha nem jó, itt módosíthat.”</p></li>
+          <li class="step"><span class="when">Másnap 10:00</span><b>Köszönjük + értékelés</b><p>„Hogy érzi magát Bodri? Ha van egy perce, írjon nekünk értékelést a Google-on.”</p></li>
+          <li class="step"><span class="when">5 hét múlva</span><b>Ideje újra?</b><p>„Bodri bundája mostanra újra megnőtt. Foglaljon egy kattintással.”</p></li>
+        </ol>
+      </section>
+
+      <section id="arak" class="band prices" aria-labelledby="price-title">
+        <div class="band-head">
+          <p class="eyebrow">4 · Árak</p>
+          <h2 id="price-title">Méret szerint, mindent beleszámolva.</h2>
+          <p>Fürdetés, szárítás, nyírás és karomvágás együtt. Mintaárak.</p>
+        </div>
+        <ul class="sizes" data-sizes></ul>
+        <ul class="extras" data-extras></ul>
+      </section>
+
+      <section id="kapcsolat" class="band contact" aria-labelledby="contact-title">
+        <div class="band-head">
+          <p class="eyebrow">5 · Kapcsolat</p>
+          <h2 id="contact-title">Dunavarsány, Kossuth Lajos utca 41.</h2>
+          <p>Az udvarban két autónak van hely. Telefon: <a href="tel:+36245550718">+36 24 555 0718</a> (mintaszám)</p>
+        </div>
+        <table class="hours" data-hours><caption class="sr">Nyitvatartás</caption><tbody></tbody></table>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Habfürdő Kutyakozmetika: bemutató oldal, kitalált vállalkozás. Készítette <a href="https://rizmajerdev.com/">Rizmajer Máté</a>.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
