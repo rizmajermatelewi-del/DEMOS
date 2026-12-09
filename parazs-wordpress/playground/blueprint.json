@@ -1,0 +1,104 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Parázs Kávépörkölő – WordPress bemutató",
+        "author": "RizmajerDev",
+        "description": "Elementor + WooCommerce + ACF bemutató oldal egy kitalált kávépörkölőnek."
+    },
+    "landingPage": "/",
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "login": true,
+    "steps": [
+        {
+            "step": "installTheme",
+            "themeData": {
+                "resource": "url",
+                "url": "https://downloads.wordpress.org/theme/hello-elementor.3.5.2.zip"
+            },
+            "options": {
+                "activate": false
+            }
+        },
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "url",
+                "url": "https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip"
+            },
+            "options": {
+                "activate": true
+            }
+        },
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "url",
+                "url": "https://downloads.wordpress.org/plugin/elementor.4.4.3.zip"
+            },
+            "options": {
+                "activate": true
+            }
+        },
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "url",
+                "url": "https://downloads.wordpress.org/plugin/advanced-custom-fields.6.8.12.zip"
+            },
+            "options": {
+                "activate": true
+            }
+        },
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "url",
+                "url": "https://downloads.wordpress.org/plugin/wpforms-lite.2.0.5.3.zip"
+            },
+            "options": {
+                "activate": true
+            }
+        },
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "url",
+                "url": "https://downloads.wordpress.org/plugin/wordpress-seo.29.0.zip"
+            },
+            "options": {
+                "activate": true
+            }
+        },
+        {
+            "step": "unzip",
+            "zipFile": {
+                "resource": "url",
+                "url": "https://parazs-demo.vercel.app/parazs-wp-content.zip"
+            },
+            "extractToPath": "/wordpress/wp-content"
+        },
+        {
+            "step": "writeFile",
+            "path": "/tmp/parazs.sql",
+            "data": {
+                "resource": "url",
+                "url": "https://parazs-demo.vercel.app/parazs.sql"
+            }
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php\n// Runs inside Playground: import parazs.sql statement by statement through $wpdb (SQLite translator),\n// collecting failures instead of stopping at the first one.\nrequire_once '/wordpress/wp-load.php';\nglobal $wpdb;\n$ok = 0;\n$fail = [];\nforeach ( new SplFileObject( '/tmp/parazs.sql' ) as $line ) {\n\t$line = trim( $line );\n\tif ( '' === $line || str_starts_with( $line, '--' ) ) {\n\t\tcontinue;\n\t}\n\t$wpdb->suppress_errors( true );\n\tif ( false === $wpdb->query( $line ) ) {\n\t\t$fail[] = substr( $line, 0, 90 ) . ' => ' . $wpdb->last_error;\n\t} else {\n\t\t$ok++;\n\t}\n}\n$report = \"ok=$ok failed=\" . count( $fail ) . \"\\n\" . implode( \"\\n\", array_slice( $fail, 0, 15 ) ) . \"\\n\";\nif ( is_dir( '/out' ) ) {\n\tfile_put_contents( '/out/import-report.txt', $report );\n}\necho $report;\n"
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php\n// Runs inside Playground after runSql: point every stored URL at this visitor's Playground site.\nrequire_once '/wordpress/wp-load.php';\nglobal $wpdb;\n$from = 'http://localhost/parazs';\n$to   = untrailingslashit( home_url() );\n\nfunction pz_swap( $v, $from, $to ) {\n\tif ( is_array( $v ) ) {\n\t\treturn array_map( fn( $x ) => pz_swap( $x, $from, $to ), $v );\n\t}\n\tif ( ! is_string( $v ) || ! str_contains( $v, $from ) ) {\n\t\treturn $v;\n\t}\n\t$un = @unserialize( $v, [ 'allowed_classes' => false ] );\n\treturn ( false !== $un && is_array( $un ) ) ? serialize( pz_swap( $un, $from, $to ) ) : str_replace( $from, $to, $v );\n}\n\n$targets = [\n\t[ $wpdb->posts, 'ID', [ 'post_content', 'post_excerpt', 'guid' ] ],\n\t[ $wpdb->postmeta, 'meta_id', [ 'meta_value' ] ],\n\t[ $wpdb->options, 'option_id', [ 'option_value' ] ],\n\t[ $wpdb->termmeta, 'meta_id', [ 'meta_value' ] ],\n\t[ $wpdb->usermeta, 'umeta_id', [ 'meta_value' ] ],\n];\n$n = 0;\nforeach ( $targets as [ $table, $pk, $cols ] ) {\n\tforeach ( $cols as $col ) {\n\t\tforeach ( $wpdb->get_results( \"SELECT $pk AS id, $col AS v FROM $table WHERE $col LIKE '%localhost/parazs%'\" ) as $r ) {\n\t\t\t$wpdb->update( $table, [ $col => pz_swap( $r->v, $from, $to ) ], [ $pk => $r->id ] );\n\t\t\t$n++;\n\t\t}\n\t}\n}\n// Elementor regenerates its CSS for the new URL; WooCommerce/rewrite caches start clean.\ndelete_post_meta_by_key( '_elementor_css' );\n// Playground's WooCommerce never creates the HPOS order tables, so the demo stores orders as posts.\nupdate_option( 'woocommerce_custom_orders_table_enabled', 'no' );\nupdate_option( 'woocommerce_custom_orders_table_data_sync_enabled', 'no' );\n// Product caches built while the import was half done would hide the variation dropdowns.\nif ( function_exists( 'wc_delete_product_transients' ) ) {\n\twc_delete_product_transients();\n}\n$wpdb->query( \"DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_%' OR option_name LIKE '\\_site\\_transient\\_%'\" );\ndelete_option( '_elementor_global_css' );\nwp_cache_flush();\nflush_rewrite_rules( false );\necho \"Parázs: $n values pointed at $to\\n\";\n"
+        },
+        {
+            "step": "setSiteLanguage",
+            "language": "hu_HU"
+        }
+    ]
+}

@@ -28,8 +28,9 @@ kezdeményezés, kitalált mintaadatokkal — nem ügyfélmunka.
 | [`tetovalo/`](tetovalo) | Tetoválószalon: kirajzolódó flash minták egyszeri foglalással, ár-, alkalom- és fájdalombecslő | https://demo-tetovalo.vercel.app |
 | [`automento/`](automento) | Autómentő: helymegosztás egy gombbal, kiérkezési idő és díjsáv, autópályán kilométerkőből | https://demo-automento.vercel.app (még nincs élesítve) |
 | [`karrier/`](karrier) | Pékség karrieroldal: műszak-tálca, élő egyezés és heti bérbecslés, kétperces jelentkezés | https://demo-karrier.vercel.app (még nincs élesítve) |
+| [`parazs-wordpress/`](parazs-wordpress) | Kávépörkölő WordPress-webáruház: Elementor, WooCommerce változatokkal és magyar áfával, ACF-es referenciák, gyermektéma | https://parazs-demo.vercel.app (WordPress Playground) |
 
-Mindegyik mappa önálló Vite projekt, saját `package.json`-nal és README-vel
+Mindegyik mappa önálló Vite projekt (kivéve a `parazs-wordpress/` WordPress-gyermektémát), saját `package.json`-nal és README-vel
 (probléma + döntések).
 
 Portfólió: https://rizmajerdev.com
