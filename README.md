@@ -1,5 +1,7 @@
 # DEMOS
 
+Élő bemutatók és árak: https://rizmajerdev.com
+
 Bemutató alkalmazások magyar kisvállalkozásokra. Mindegyik saját
 kezdeményezés, kitalált mintaadatokkal — nem ügyfélmunka.
 
